@@ -1,0 +1,30 @@
+# Optional Render Blueprint: Render can create the backend from this file.
+# You can also create the service by hand (see README, "Deploy").
+services:
+  - type: web
+    name: briefready-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: GROQ_API_KEY
+        sync: false          # you paste the real key in the Render dashboard
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: MONGODB_URI
+        sync: false          # MongoDB Atlas connection string
+      - key: JWT_SECRET
+        sync: false          # long random secret for JWT cookies
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        sync: false          # your Vercel/Netlify URL, e.g. https://briefready.vercel.app
+      - key: CLIENT_URL
+        sync: false          # optional alias for FRONTEND_URL
+      - key: RATE_LIMIT_PER_MIN
+        value: 20

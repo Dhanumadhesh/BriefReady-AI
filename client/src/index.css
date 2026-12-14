@@ -1,0 +1,160 @@
+/* =========================================================
+   BriefReady SaaS Design System
+   Ivory/off-white canvas, deep navy primary, electric violet
+   and blue accents, plus signature highlighter marks (mk-*).
+   ========================================================= */
+:root {
+  color-scheme: light;
+
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Ivory & off-white surfaces */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --surface-elevated: #ffffff;
+  --line: #dfe5ee;
+  --line-strong: #c5cfdd;
+
+  /* Deep navy typography & primary */
+  --ink: #0b1f44;
+  --ink-2: #38496a;
+  --ink-3: #5d6b85;
+
+  /* Primary navy + electric blue/violet accents */
+  --navy: #0b1f44;
+  --navy-hover: #16336b;
+  --brand: #0b64d8;
+  --brand-strong: #084fac;
+  --brand-soft: #e7f1fd;
+  --violet: #0b64d8;
+  --violet-soft: #e7f1fd;
+  --on-brand: #ffffff;
+
+  /* Semantic & highlighter tokens */
+  --ok: #127a3d;
+  --ok-soft: #e2f6ea;
+  --ok-mark: #c2edd3;
+  --warn: #8a5600;
+  --warn-soft: #fff2ce;
+  --warn-mark: #ffe190;
+  --bad: #b3261e;
+  --bad-soft: #ffe7e4;
+  --vague: #5b45b8;
+  --vague-soft: #efe8ff;
+
+  /* Elevation & focus */
+  --shadow-sm: 0 1px 2px rgba(15, 27, 51, 0.04);
+  --shadow-card: 0 1px 2px rgba(11,31,68,.06);
+  --shadow-lg: 0 10px 30px -10px rgba(11,31,68,.18);
+  --focus: 0 0 0 3px rgba(11,100,216,.35);
+  --drawer-shadow: -12px 0 40px rgba(15, 27, 51, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b111e;
+  --surface: #121a2d;
+  --surface-2: #182238;
+  --surface-elevated: #162036;
+  --line: #232f4d;
+  --line-strong: #334269;
+
+  --ink: #ecf0fa;
+  --ink-2: #b4bdd6;
+  --ink-3: #8c98b5;
+
+  --navy: #ecf0fa;
+  --navy-hover: #ffffff;
+  --brand: #6aadff;
+  --brand-strong: #93c4ff;
+  --brand-soft: #142c50;
+  --violet: #6aadff;
+  --violet-soft: #142c50;
+  --on-brand: #0b111e;
+
+  --ok: #6fe0a0;
+  --ok-soft: #12331f;
+  --ok-mark: #1d5a37;
+  --warn: #ffcf66;
+  --warn-soft: #3a2c0a;
+  --warn-mark: #6a4c0c;
+  --bad: #ff8f86;
+  --bad-soft: #3d1a18;
+  --vague: #b79bff;
+  --vague-soft: #2a2050;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px -10px rgba(0, 0, 0, 0.6);
+  --focus: 0 0 0 3px rgba(125, 141, 255, 0.42);
+  --drawer-shadow: -12px 0 40px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--brand-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
